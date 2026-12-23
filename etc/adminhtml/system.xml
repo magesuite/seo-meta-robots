@@ -31,6 +31,12 @@
                         <![CDATA[Controls robots meta tag for category pages with applied filters, 'default' option should match INDEX,FOLLOW]]>
                     </comment>
                 </field>
+                <field id="filtered_category_attributes" translate="label comment" type="text" sortOrder="31" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Filters for filtered category pages (comma separated attribute codes)</label>
+                    <comment>
+                        <![CDATA[Applies the robots meta tag for filtered category pages only when one of the listed filters is used, e.g. "price,color". When empty, any filterable attribute applies]]>
+                    </comment>
+                </field>
                 <field id="noindex_customer_specific_pages" translate="label" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Make customer specific pages non-indexable</label>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>

@@ -4,3 +4,5 @@ SEO,SEO
 "URL rules","URL rules"
 "NOINDEX on category pagination","NOINDEX on category pagination"
 "Meta Robots","Meta Robots"
+"Filters for filtered category pages (comma separated attribute codes)","Filters for filtered category pages (comma separated attribute codes)"
+"Applies the robots meta tag for filtered category pages only when one of the listed filters is used, e.g. ""price,color"". When empty, any filterable attribute applies","Applies the robots meta tag for filtered category pages only when one of the listed filters is used, e.g. ""price,color"". When empty, any filterable attribute applies"
