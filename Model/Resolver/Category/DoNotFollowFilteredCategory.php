@@ -46,15 +46,27 @@ class DoNotFollowFilteredCategory implements \MageSuite\SeoMetaRobots\Model\Reso
 
     protected function isFilteredCategory(): bool
     {
-        $keys = array_keys($this->request->getParams());
+        $filterCodes = $this->getRequestedFilterCodes();
 
-        if (empty($keys)) {
+        if (empty($filterCodes)) {
             return false;
         }
 
         return (bool)$this->productAttributeCollectionFactory->create()
-            ->addFieldToFilter('attribute_code', ['in' => $keys])
+            ->addFieldToFilter('attribute_code', ['in' => $filterCodes])
             ->addIsFilterableFilter()
             ->getSize();
+    }
+
+    protected function getRequestedFilterCodes(): array
+    {
+        $paramKeys = array_keys($this->request->getParams());
+        $filteredCategoryAttributes = $this->configuration->getFilteredCategoryAttributes();
+
+        if (empty($filteredCategoryAttributes)) {
+            return $paramKeys;
+        }
+
+        return array_values(array_intersect($paramKeys, $filteredCategoryAttributes));
     }
 }
